@@ -3,64 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PRITHVI.EXE // HIGH-SECURITY BIRTHDAY AUDIT</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <title>PRITHVI.EXE // Birthday Security Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     :root {
-      --bg: #05070d;
-      --panel: rgba(13, 18, 32, 0.88);
-      --border: rgba(56, 189, 248, 0.25);
+      --bg: #05070e;
+      --card: rgba(13, 18, 34, 0.84);
+      --border: rgba(148, 163, 184, 0.18);
       --cyan: #38bdf8;
-      --lime: #a3e635;
-      --yellow: #facc15;
-      --pink: #f43f5e;
-      --purple: #a855f7;
-      --text: #f1f5f9;
+      --violet: #a855f7;
+      --gold: #facc15;
+      --lime: #4ade80;
+      --rose: #fb7185;
+      --text: #f8fafc;
       --muted: #94a3b8;
     }
 
     html, body {
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       overflow: hidden;
       position: relative;
+      user-select: none;
     }
 
-    /* Subtle cyber grid background */
-    body::before {
-      content: '';
+    /* Live Ambient Glow Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .grid-overlay {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: 44px 44px;
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
 
-    /* TOP BAR */
-    .top-bar {
+    /* Top Bar */
+    .topbar {
       position: fixed;
       top: 0; left: 0; right: 0;
-      padding: 12px 16px;
+      height: 54px;
+      padding: 0 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      z-index: 40;
-      background: rgba(5, 7, 13, 0.78);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      justify-content: space-between;
+      background: rgba(5, 7, 14, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      z-index: 50;
     }
 
-    .sys-id {
+    .brand {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 1.5px;
       color: var(--cyan);
@@ -68,81 +80,94 @@
       align-items: center;
       gap: 7px;
     }
-    .led {
+    .brand-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--lime);
       box-shadow: 0 0 10px var(--lime);
-      animation: blink 1.1s infinite;
+      animation: pulseDot 1.2s infinite;
     }
-    @keyframes blink { 50% { opacity: 0.25; } }
+    @keyframes pulseDot { 50% { opacity: 0.3; } }
 
-    .step-track {
+    .steps {
       display: flex;
       gap: 5px;
+      align-items: center;
     }
-    .step-pill {
-      width: 18px; height: 4px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.12);
-      transition: all 0.35s ease;
+    .step-bar {
+      width: 18px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      transition: all 0.3s ease;
     }
-    .step-pill.done { background: var(--lime); }
-    .step-pill.active { width: 28px; background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
+    .step-bar.done { background: var(--lime); cursor: pointer; }
+    .step-bar.active { width: 28px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
 
-    .mute-btn {
+    .sfx-btn {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
       cursor: pointer;
     }
 
-    /* LAYER ENGINE */
+    /* Scroll-Safe Layer Container (Fixes Mobile Clipping) */
     .layer {
       position: fixed;
-      inset: 0;
-      padding: 64px 16px 20px;
+      top: 54px; left: 0; right: 0; bottom: 0;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      padding: 16px 14px 28px;
+      animation: layerIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .layer.active { display: flex; }
+
+    @keyframes layerIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .layer-inner {
+      width: 100%;
+      max-width: 540px;
+      margin: auto 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      z-index: 10;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(16px) scale(0.98);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-      overflow-y: auto;
-    }
-    .layer.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
     }
 
+    /* Glass Card */
     .card {
-      width: min(520px, 95vw);
-      background: var(--panel);
+      width: 100%;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 20px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-      position: relative;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .tag {
+    .kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
+      font-weight: 700;
       letter-spacing: 2px;
-      color: var(--yellow);
+      color: var(--gold);
       text-transform: uppercase;
       margin-bottom: 6px;
     }
 
     h1, h2 {
-      font-size: clamp(1.25rem, 4.2vw, 1.7rem);
+      font-size: clamp(1.25rem, 4.4vw, 1.65rem);
+      font-weight: 800;
       line-height: 1.25;
       margin-bottom: 8px;
     }
@@ -150,88 +175,98 @@
     .sub {
       font-size: 0.84rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 14px;
     }
 
+    /* Buttons */
     .btn {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 11px 18px;
-      border-radius: 10px;
+      letter-spacing: 0.6px;
+      padding: 11px 16px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
       cursor: pointer;
-      transition: transform 0.14s, background 0.14s, box-shadow 0.14s;
+      transition: transform 0.14s, filter 0.14s, box-shadow 0.14s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .btn:hover { filter: brightness(1.12); }
     .btn:active { transform: scale(0.96); }
     .btn.primary {
       background: linear-gradient(135deg, #0284c7, #7c3aed);
-      border-color: rgba(125, 211, 252, 0.5);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
     }
-    .btn.lime {
-      background: linear-gradient(135deg, #65a30d, #16a34a);
-      border-color: #bef264;
-      box-shadow: 0 0 18px rgba(163, 230, 53, 0.35);
-    }
-    .btn.pink {
-      background: linear-gradient(135deg, #e11d48, #db2777);
-      border-color: #fda4af;
-    }
-    .btn.yellow {
-      background: linear-gradient(135deg, #d97706, #eab308);
+    .btn.gold {
+      background: linear-gradient(135deg, #f59e0b, #facc15);
       color: #090d16;
       border-color: #fef08a;
+      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.35);
     }
+    .btn.lime {
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      color: #052e16;
+      border-color: #bbf7d0;
+      box-shadow: 0 8px 24px rgba(74, 222, 128, 0.32);
+    }
+    .btn.rose {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      border-color: #fda4af;
+    }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; filter: none; }
 
-    .roast-toast {
+    /* Toast */
+    .toast {
       position: fixed;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #111827;
-      border: 1px solid var(--yellow);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--gold);
       color: #fef08a;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       padding: 9px 16px;
       border-radius: 999px;
-      z-index: 80;
+      z-index: 90;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
       text-align: center;
       max-width: 92vw;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
     }
-    .roast-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ================= LAYER 1: IMPOSSIBLE CAPTCHA ================= */
-    .captcha-head {
-      background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    /* ================= LAYER 1: CAPTCHA ================= */
+    .cap-banner {
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.35);
     }
-    .captcha-head small { font-size: 0.72rem; opacity: 0.88; display: block; }
-    .captcha-head b { font-size: 1.08rem; display: block; margin-top: 2px; color: #fef08a; }
+    .cap-banner small { font-size: 0.72rem; color: #dbeafe; display: block; }
+    .cap-banner strong { font-size: 1rem; color: #fef08a; display: block; margin-top: 3px; }
 
-    .captcha-grid {
+    .cap-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
-    .c-tile {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 12px 6px;
+    .cap-tile {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1.5px solid rgba(255, 255, 255, 0.11);
+      border-radius: 12px;
+      padding: 11px 6px;
       min-height: 82px;
       display: flex;
       flex-direction: column;
@@ -239,116 +274,118 @@
       justify-content: center;
       text-align: center;
       cursor: pointer;
-      transition: all 0.16s;
+      transition: all 0.16s ease;
       position: relative;
     }
-    .c-tile .ico { font-size: 1.5rem; margin-bottom: 4px; }
-    .c-tile span { font-size: 0.68rem; color: #cbd5e1; line-height: 1.25; font-weight: 600; }
-    .c-tile.picked {
-      border-color: var(--pink);
+    .cap-tile:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(56, 189, 248, 0.45); }
+    .cap-tile .em { font-size: 1.55rem; margin-bottom: 4px; }
+    .cap-tile span { font-size: 0.69rem; font-weight: 600; color: #e2e8f0; line-height: 1.25; }
+    .cap-tile.bad {
+      border-color: var(--rose);
       background: rgba(244, 63, 94, 0.16);
-      transform: scale(0.95);
+      animation: shake 0.3s;
     }
-    .c-tile.picked::after {
-      content: '❌';
+    .cap-tile.bad::after {
+      content: '✕';
       position: absolute;
-      top: 4px; right: 5px;
-      font-size: 0.68rem;
+      top: 4px; right: 7px;
+      color: var(--rose);
+      font-weight: 800;
+      font-size: 0.72rem;
     }
 
-    .captcha-msg {
+    .cap-log {
       min-height: 36px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--pink);
-      margin-bottom: 10px;
+      font-size: 0.73rem;
+      color: #fda4af;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
     }
-    .captcha-foot {
+
+    .cap-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      justify-content: space-between;
+    }
+    .cap-actions .btn { flex: 1; min-width: 140px; }
+
+    @keyframes shake {
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
     }
 
     /* ================= LAYER 2: LIE DETECTOR ================= */
     #poly-canvas {
       width: 100%;
-      height: 118px;
+      height: 115px;
       display: block;
-      background: #04060c;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 10px;
+      background: #040711;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
       margin-bottom: 12px;
     }
-
-    .poly-verdict {
+    .poly-status {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      padding: 8px 12px;
-      border-radius: 8px;
+      font-size: 0.76rem;
+      padding: 9px 12px;
+      border-radius: 10px;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: #7dd3fc;
+      text-align: center;
       margin-bottom: 14px;
-      min-height: 40px;
+      min-height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
     }
-    .poly-verdict.lie {
+    .poly-status.lie {
       background: rgba(244, 63, 94, 0.18);
-      border-color: var(--pink);
-      color: #fda4af;
-      animation: shakeX 0.35s;
+      border-color: var(--rose);
+      color: #fecdd3;
+      animation: shake 0.35s;
     }
-    .poly-verdict.truth {
-      background: rgba(163, 230, 53, 0.16);
+    .poly-status.ok {
+      background: rgba(74, 222, 128, 0.15);
       border-color: var(--lime);
-      color: #d9f99d;
-    }
-    @keyframes shakeX {
-      25% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
-      75% { transform: translateX(-4px); }
+      color: #bbf7d0;
     }
 
-    .q-box {
+    .poly-q {
       font-size: 1.02rem;
       font-weight: 700;
       text-align: center;
       margin-bottom: 14px;
       min-height: 48px;
+      line-height: 1.4;
     }
 
-    .dodge-arena {
+    .dodge-box {
       position: relative;
-      height: 92px;
+      height: 104px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.1);
       overflow: hidden;
-    }
-    #btn-poly-no {
-      transition: left 0.14s ease-out, top 0.14s ease-out;
     }
 
-    /* ================= LAYER 3: 2D PHYSICS EXCUSES PIT ================= */
-    .pit-wrap {
-      position: relative;
-      width: min(560px, 95vw);
-      height: min(390px, 56dvh);
-      border-radius: 16px;
+    /* ================= LAYER 3: 2D PHYSICS PIT ================= */
+    .pit-frame {
+      width: 100%;
+      height: 340px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1.5px solid rgba(250, 204, 21, 0.4);
-      background: radial-gradient(circle at 50% 80%, #151829, #060811);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      border: 1.5px solid rgba(250, 204, 21, 0.42);
+      background: radial-gradient(circle at 50% 80%, #161c34, #060913);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.7);
+      position: relative;
       touch-action: none;
     }
     #pit-canvas {
@@ -359,222 +396,224 @@
     }
     #pit-canvas:active { cursor: grabbing; }
 
-    .pit-tools {
-      margin-top: 12px;
+    .pit-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
+      margin-top: 12px;
+      width: 100%;
     }
+    .pit-bar .btn { flex: 1; min-width: 145px; }
 
-    /* ================= LAYER 4: GLITCH CRASH + THERMAL RECEIPT ================= */
-    #glitch-overlay {
+    /* ================= FAKE GLITCH SCREEN ================= */
+    #glitch-screen {
       position: fixed;
       inset: 0;
-      background: #02040a;
-      z-index: 60;
+      background: #03050a;
+      z-index: 80;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
       padding: 20px;
       text-align: center;
+      font-family: 'JetBrains Mono', monospace;
     }
-    #glitch-overlay.show { display: flex; }
-    .glitch-title {
-      font-size: clamp(1.3rem, 5vw, 2.3rem);
-      color: var(--pink);
+    #glitch-screen.show { display: flex; }
+    .glitch-txt {
+      font-size: clamp(1.25rem, 5vw, 2.2rem);
       font-weight: 800;
-      text-shadow: -3px 0 var(--cyan), 3px 0 var(--yellow);
-      animation: glitchJolt 0.15s infinite;
+      color: var(--rose);
+      text-shadow: -3px 0 var(--cyan), 3px 0 var(--gold);
+      animation: jolt 0.14s infinite;
     }
-    @keyframes glitchJolt {
-      0% { transform: translate(0, 0); }
+    @keyframes jolt {
       33% { transform: translate(-2px, 1px); }
       66% { transform: translate(2px, -1px); }
     }
 
-    .receipt-paper {
-      width: min(440px, 94vw);
-      max-height: 78dvh;
-      overflow-y: auto;
-      background: #f8f5ec;
-      color: #111827;
-      border-radius: 6px;
-      padding: 18px 18px 20px;
+    /* ================= LAYER 4: THERMAL RECEIPT ================= */
+    .receipt {
+      width: min(430px, 100%);
+      background: #f9f6ee;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 20px 18px;
       font-family: 'JetBrains Mono', monospace;
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8);
-      position: relative;
-      border-top: 6px dashed #05070d;
-      border-bottom: 6px dashed #05070d;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+      border-top: 7px dashed #05070e;
+      border-bottom: 7px dashed #05070e;
     }
-    .rc-head {
+    .rc-top {
       text-align: center;
-      border-bottom: 2px dashed #9ca3af;
+      border-bottom: 2px dashed #94a3b8;
       padding-bottom: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .rc-head h3 { font-size: 1rem; letter-spacing: 1px; color: #0f172a; }
-    .rc-head small { font-size: 0.68rem; color: #4b5563; }
+    .rc-top h3 { font-size: 0.96rem; letter-spacing: 1px; }
+    .rc-top small { font-size: 0.67rem; color: #475569; }
 
-    .rc-lines {
+    .rc-items {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       margin-bottom: 12px;
     }
     .rc-row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(5px);
       transition: all 0.25s ease;
     }
-    .rc-row.in { opacity: 1; transform: translateY(0); }
-    .rc-total {
-      border-top: 2px dashed #111827;
-      border-bottom: 2px dashed #111827;
-      padding: 8px 0;
+    .rc-row.show { opacity: 1; transform: translateY(0); }
+
+    .rc-due {
+      border-top: 2px dashed #0f172a;
+      border-bottom: 2px dashed #0f172a;
+      padding: 9px 0;
       display: flex;
       justify-content: space-between;
       font-weight: 800;
-      font-size: 0.85rem;
-      color: #b91c1c;
+      font-size: 0.84rem;
+      color: #be123c;
       margin-bottom: 12px;
     }
 
-    .sig-box-wrap {
+    .sig-wrap {
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px;
-      margin-bottom: 10px;
+      border-radius: 10px;
+      padding: 7px;
+      margin-bottom: 12px;
     }
-    .sig-label {
+    .sig-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       color: #64748b;
       margin-bottom: 4px;
     }
     #sig-canvas {
       width: 100%;
-      height: 82px;
+      height: 86px;
       display: block;
       cursor: crosshair;
       touch-action: none;
-      background: repeating-linear-gradient(0deg, transparent, transparent 25px, rgba(0,0,0,0.03) 26px);
+      background: repeating-linear-gradient(0deg, transparent, transparent 26px, rgba(0,0,0,0.035) 27px);
+      border-radius: 6px;
     }
 
     /* ================= LAYER 5: 3D BRAIN X-RAY ================= */
-    .xray-shell {
-      width: min(540px, 95vw);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .xray-stage {
-      position: relative;
-      height: min(260px, 36dvh);
+    .brain-box {
+      width: 100%;
+      height: 230px;
       border-radius: 16px;
       overflow: hidden;
-      background: radial-gradient(circle at center, #0e1a36, #04060d);
+      background: radial-gradient(circle at center, #0e1c3a, #040711);
       border: 1px solid rgba(56, 189, 248, 0.38);
+      margin-bottom: 12px;
       touch-action: none;
     }
-    #brain3d-canvas {
+    #brain-canvas {
       width: 100%;
       height: 100%;
       display: block;
       cursor: grab;
     }
-    .scan-bars {
+
+    .xray-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      margin-bottom: 14px;
     }
-    .sb-item { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; }
-    .sb-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; }
-    .sb-track { height: 7px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
-    .sb-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+    .xr-row { display: flex; flex-direction: column; gap: 3px; font-size: 0.75rem; }
+    .xr-head { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; }
+    .xr-track { height: 7px; background: rgba(255, 255, 255, 0.09); border-radius: 99px; overflow: hidden; }
+    .xr-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* ================= LAYER 6: PARTY SUPERNOVA ================= */
+    /* ================= LAYER 6: STARDUST & ROCKETS ================= */
+    #layer-6 { padding: 0; overflow: hidden; }
     #party-canvas {
-      position: fixed;
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       touch-action: none;
     }
-    .party-hud {
-      position: fixed;
-      bottom: 24px;
+    .party-dock {
+      position: absolute;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 20;
+      width: min(480px, 92vw);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      width: min(460px, 92vw);
-      text-align: center;
+      z-index: 20;
       pointer-events: none;
+    }
+    .party-tip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 1.4px;
+      color: #fef08a;
+      background: rgba(5, 7, 14, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-align: center;
     }
     .party-btns {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
       pointer-events: auto;
     }
 
-    /* ================= LAYER 7: THE ONE REAL MESSAGE ================= */
-    #layer-7 {
-      background: radial-gradient(circle at 50% 35%, #16120b 0%, #050507 75%);
-    }
-    .final-card {
-      width: min(560px, 94vw);
-      background: rgba(14, 14, 18, 0.88);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 22px;
-      padding: clamp(26px, 6vw, 44px) clamp(20px, 5vw, 36px);
+    /* ================= LAYER 7: ONE DIL SE MESSAGE ================= */
+    .final-box {
+      width: 100%;
+      background: linear-gradient(165deg, rgba(22, 18, 12, 0.92), rgba(9, 10, 16, 0.96));
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 24px;
+      padding: clamp(26px, 6vw, 44px) clamp(20px, 5vw, 34px);
       text-align: center;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(250, 204, 21, 0.12);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.8), 0 0 50px rgba(250, 204, 21, 0.12);
     }
-    .final-kicker {
+    .final-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      letter-spacing: 3px;
+      letter-spacing: 2.6px;
       color: #d4af63;
-      margin-bottom: 16px;
-    }
-    .final-wish {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.65rem, 5vw, 2.35rem);
-      line-height: 1.48;
-      color: #f8f5ec;
-      font-weight: 600;
       margin-bottom: 18px;
     }
-    .final-wish span {
-      color: #facc15;
+    .final-msg {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      line-height: 1.45;
+      color: #faf6ee;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .final-msg em {
+      color: var(--gold);
       font-style: italic;
     }
-    .final-from {
+    .final-sign {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
+      letter-spacing: 1.6px;
       color: var(--muted);
-      letter-spacing: 1.5px;
       margin-bottom: 24px;
     }
-    .final-actions {
+    .final-btns {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -583,495 +622,507 @@
 
     @media (max-width: 520px) {
       .card { padding: 15px; }
-      .c-tile { min-height: 74px; padding: 8px 4px; }
-      .step-pill { width: 12px; }
-      .step-pill.active { width: 20px; }
+      .pit-frame { height: 300px; }
+      .brain-box { height: 195px; }
+      .step-bar { width: 12px; }
+      .step-bar.active { width: 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP HUD -->
-  <header class="top-bar">
-    <div class="sys-id"><span class="led"></span>PRITHVI.EXE</div>
-    <div class="step-track" id="step-track">
-      <div class="step-pill active"></div>
-      <div class="step-pill"></div>
-      <div class="step-pill"></div>
-      <div class="step-pill"></div>
-      <div class="step-pill"></div>
-      <div class="step-pill"></div>
-      <div class="step-pill"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>PRITHVI.EXE</div>
+    <div class="steps" id="steps-bar">
+      <button class="step-bar active" data-l="1"></button>
+      <button class="step-bar" data-l="2"></button>
+      <button class="step-bar" data-l="3"></button>
+      <button class="step-bar" data-l="4"></button>
+      <button class="step-bar" data-l="5"></button>
+      <button class="step-bar" data-l="6"></button>
+      <button class="step-bar" data-l="7"></button>
     </div>
-    <button class="mute-btn" id="btn-mute">🔊 SFX</button>
+    <button class="sfx-btn" id="btn-sfx">🔊 SFX</button>
   </header>
 
-  <div class="roast-toast" id="roast-toast"></div>
+  <div class="toast" id="toast"></div>
 
-  <!-- FAKE GLITCH CRASH OVERLAY -->
-  <div id="glitch-overlay">
-    <div class="glitch-title">⚠️ CRITICAL SYSTEM BREACH ⚠️</div>
-    <p id="glitch-sub" style="color:#7dd3fc; margin-top:12px; font-size:0.86rem;">ERROR 404: PRITHVI'S MATURITY NOT FOUND...</p>
-    <p style="color:#a3e635; margin-top:8px; font-size:0.75rem;">EXTRACTING CHILDHOOD PARTY BILL...</p>
+  <!-- FAKE GLITCH CRASH -->
+  <div id="glitch-screen">
+    <div class="glitch-txt">⚠️ SYSTEM ERROR 404 ⚠️</div>
+    <p style="color:#7dd3fc; margin-top:12px; font-size:0.86rem;">PRITHVI'S MATURITY FILE NOT FOUND</p>
+    <p style="color:#4ade80; margin-top:8px; font-size:0.75rem;">PRINTING CHILDHOOD PARTY BILL INSTEAD...</p>
   </div>
 
-  <!-- ================= LAYER 1: IMPOSSIBLE CAPTCHA ================= -->
+  <!-- LAYER 1: IMPOSSIBLE CAPTCHA -->
   <section class="layer active" id="layer-1">
-    <div class="card">
-      <div class="tag">LAYER 01 / 07 — SECURITY VERIFICATION</div>
-      <div class="captcha-head">
-        <small>Prove you are actually Prithvi (gaandu)</small>
-        <b>Select all squares containing: "Prithvi Giving a Birthday Party" 🍕</b>
-      </div>
-
-      <div class="captcha-grid" id="captcha-grid"></div>
-      <div class="captcha-msg" id="captcha-msg">Koi bhi tile tap karke verify kar...</div>
-
-      <div class="captcha-foot">
-        <button class="btn primary" id="btn-cap-verify">VERIFY</button>
-        <button class="btn yellow" id="btn-cap-skip">SKIP (Party Kabhi Nahi Milti) →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LAYER 2: POLYGRAPH LIE DETECTOR ================= -->
-  <section class="layer" id="layer-2">
-    <div class="card">
-      <div class="tag">LAYER 02 / 07 — LIVE POLYGRAPH INTERROGATION</div>
-      <h2>Sach Bol, Machine Sab Pakad Leti Hai 📡</h2>
-
-      <canvas id="poly-canvas" width="480" height="118"></canvas>
-      <div class="poly-verdict" id="poly-verdict">SENSOR CALIBRATED • AWAITING SUBJECT ANSWER...</div>
-      <div class="q-box" id="poly-q"></div>
-
-      <div class="dodge-arena" id="dodge-arena">
-        <button class="btn lime" id="btn-poly-yes">HAAN 100%</button>
-        <button class="btn pink" id="btn-poly-no">NAHI BHAI</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LAYER 3: 2D PHYSICS EXCUSES PIT ================= -->
-  <section class="layer" id="layer-3">
-    <div style="text-align:center; max-width:540px; margin-bottom:10px;">
-      <div class="tag">LAYER 03 / 07 — 2D GRAVITY EXCUSES VAULT</div>
-      <h2>Bahano Ke Neeche Chhupi Golden Key Nikaal! 🔑</h2>
-      <p class="sub" style="margin-bottom:0">In saare bahano ko ungli se pakad kar fek ya <b>Earthquake</b> daba — neeche chamakti <b>GOLD KEY</b> par tap kar!</p>
-    </div>
-
-    <div class="pit-wrap">
-      <canvas id="pit-canvas"></canvas>
-    </div>
-
-    <div class="pit-tools">
-      <button class="btn yellow" id="btn-quake">🌋 EARTHQUAKE (PRITHVI SHAKE!)</button>
-      <button class="btn" id="btn-gravity">🪐 ZERO GRAVITY: OFF</button>
-    </div>
-  </section>
-
-  <!-- ================= LAYER 4: THERMAL PARTY TAX RECEIPT + SIGNATURE ================= -->
-  <section class="layer" id="layer-4">
-    <div class="receipt-paper">
-      <div class="rc-head">
-        <h3>★ BACHPAN BROTHERHOOD BILL ★</h3>
-        <small>OFFICIAL PARTY RECOVERY TAX • DEC 03</small>
-      </div>
-
-      <div class="rc-lines" id="rc-lines"></div>
-
-      <div class="rc-total">
-        <span>FINAL BALANCE DUE:</span>
-        <span>1 GRAND PARTY 🍕🎂</span>
-      </div>
-
-      <div class="sig-box-wrap">
-        <div class="sig-label">
-          <span>✍️ PRITHVI'S SIGNATURE (Yahan Sign Kar):</span>
-          <button id="btn-clear-sig" style="border:none; background:none; color:#dc2626; font-weight:700; cursor:pointer; font-size:0.65rem;">CLEAR</button>
+    <div class="layer-inner">
+      <div class="card">
+        <div class="kicker">LAYER 01 / 07 — IDENTITY CHECK</div>
+        <div class="cap-banner">
+          <small>Confirm kar ki tu Prithvi hai</small>
+          <strong>Select all boxes jahan Prithvi ne Birthday Party di ho 🍕</strong>
         </div>
-        <canvas id="sig-canvas" width="380" height="82"></canvas>
-      </div>
 
-      <button class="btn lime" id="btn-accept-bill" style="width:100%; opacity:0.45;" disabled>
-        SIGN KARKE CONTRACT LOCK KAR →
-      </button>
+        <div class="cap-grid" id="cap-grid"></div>
+        <div class="cap-log" id="cap-log">Koi bhi sahi box select kar ke VERIFY daba...</div>
+
+        <div class="cap-actions">
+          <button class="btn primary" id="btn-verify">VERIFY</button>
+          <button class="btn gold" id="btn-skip-cap">SKIP (Party di hi nhi kabhi) →</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ================= LAYER 5: 3D BRAIN X-RAY SCANNER ================= -->
+  <!-- LAYER 2: LIE DETECTOR -->
+  <section class="layer" id="layer-2">
+    <div class="layer-inner">
+      <div class="card">
+        <div class="kicker">LAYER 02 / 07 — POLYGRAPH LIE DETECTOR</div>
+        <h2>Sach Bol, Machine Sab Pakad Leti Hai 📡</h2>
+
+        <canvas id="poly-canvas" width="480" height="115"></canvas>
+        <div class="poly-status" id="poly-status">SENSOR READY • ANSWER HONESTLY</div>
+        <div class="poly-q" id="poly-q"></div>
+
+        <div class="dodge-box" id="dodge-box">
+          <button class="btn lime" id="btn-yes">HAAN 100%</button>
+          <button class="btn rose" id="btn-no">NAHI BHAI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 3: 2D PHYSICS EXCUSES PIT -->
+  <section class="layer" id="layer-3">
+    <div class="layer-inner">
+      <div class="card">
+        <div class="kicker">LAYER 03 / 07 — 2D GRAVITY EXCUSES VAULT</div>
+        <h2>Bahano Ko Hata Kar Golden Key Nikaal! 🔑</h2>
+        <p class="sub">Bahano ko ungli se fek ya <b>Earthquake</b> daba — aur chamakti <b>GOLD KEY</b> par tap kar!</p>
+
+        <div class="pit-frame">
+          <canvas id="pit-canvas"></canvas>
+        </div>
+
+        <div class="pit-bar">
+          <button class="btn gold" id="btn-quake">🌋 EARTHQUAKE (PRITHVI SHAKE)</button>
+          <button class="btn" id="btn-grav">🪐 ZERO GRAVITY: OFF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 4: THERMAL RECEIPT + SIGNATURE -->
+  <section class="layer" id="layer-4">
+    <div class="layer-inner">
+      <div class="receipt">
+        <div class="rc-top">
+          <h3>★ BACHPAN BROTHERHOOD BILL ★</h3>
+          <small>OFFICIAL PARTY RECOVERY TAX • 03 DEC</small>
+        </div>
+
+        <div class="rc-items" id="rc-items"></div>
+
+        <div class="rc-due">
+          <span>TOTAL DUE:</span>
+          <span>1 GRAND PARTY 🍕🎂</span>
+        </div>
+
+        <div class="sig-wrap">
+          <div class="sig-top">
+            <span>✍️ PRITHVI'S SIGNATURE (Yahan Sign Kar):</span>
+            <button id="btn-clr-sig" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;font-size:0.66rem;">CLEAR</button>
+          </div>
+          <canvas id="sig-canvas" width="380" height="86"></canvas>
+        </div>
+
+        <button class="btn lime" id="btn-lock-bill" style="width:100%;" disabled>
+          PEHLE UPAR SIGN KAR BHAI ✍️
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 5: 3D BRAIN X-RAY -->
   <section class="layer" id="layer-5">
-    <div class="xray-shell">
-      <div style="text-align:center">
-        <div class="tag">LAYER 05 / 07 — 3D NEURAL X-RAY LAB</div>
+    <div class="layer-inner">
+      <div class="card">
+        <div class="kicker">LAYER 05 / 07 — 3D NEURAL X-RAY</div>
         <h2>Prithvi Ke Dimaag Ka Live 3D Scan 🧠</h2>
-        <p class="sub" style="margin-bottom:0">3D Brain ko ungli se 360° ghuma kar dekh, aur neeche se <b>Scan</b> chala.</p>
-      </div>
+        <p class="sub">3D Brain ko ungli/mouse se 360° ghuma kar dekh, aur neeche <b>Scan</b> chala.</p>
 
-      <div class="xray-stage">
-        <canvas id="brain3d-canvas"></canvas>
-      </div>
+        <div class="brain-box">
+          <canvas id="brain-canvas"></canvas>
+        </div>
 
-      <div class="scan-bars" id="scan-bars"></div>
+        <div class="xray-list" id="xray-list"></div>
 
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn primary" id="btn-run-scan">🔬 RUN 3D BRAIN SCAN</button>
-        <button class="btn yellow" id="btn-to-6" style="display:none;">LAUNCH BIRTHDAY CHAOS 🚀 →</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn primary" id="btn-scan" style="flex:1;">🔬 RUN 3D BRAIN SCAN</button>
+          <button class="btn gold" id="btn-to-6" style="display:none; flex:1;">LAUNCH CHAOS 🚀 →</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= LAYER 6: STARDUST + FIREWORKS CHAOS ================= -->
+  <!-- LAYER 6: STARDUST + FIREWORKS -->
   <section class="layer" id="layer-6">
     <canvas id="party-canvas"></canvas>
-    <div class="party-hud">
-      <div class="tag" style="margin-bottom:0; background:rgba(5,7,13,0.75); padding:4px 12px; border-radius:99px;">
-        LAYER 06 / 07 — SCREEN PAR TAP KARKE ROCKETS CHHOD 🎆
-      </div>
+    <div class="party-dock">
+      <div class="party-tip">SCREEN PAR KAHIN BHI TAP KARKE ROCKETS CHHOD 🎆</div>
       <div class="party-btns">
-        <button class="btn pink" id="btn-roast-rocket">🚀 LAUNCH ROAST ROCKET</button>
-        <button class="btn yellow" id="btn-to-7">OPEN FINAL MESSAGE 💌 →</button>
+        <button class="btn rose" id="btn-rocket">🚀 ROAST ROCKET</button>
+        <button class="btn gold" id="btn-to-7">AB FINAL MESSAGE 💌 →</button>
       </div>
     </div>
   </section>
 
-  <!-- ================= LAYER 7: ONE REAL DIL SE MESSAGE ================= -->
+  <!-- LAYER 7: ONE DIL SE MESSAGE -->
   <section class="layer" id="layer-7">
-    <div class="final-card">
-      <div class="final-kicker">OKAY... AB MAZAAK BAND • 03 DECEMBER</div>
-      <p class="final-wish" id="final-wish"></p>
-      <div class="final-from" id="final-from"></div>
+    <div class="layer-inner">
+      <div class="final-box">
+        <div class="final-label">OKAY... AB MAZAAK BAND • 03 DECEMBER</div>
+        <p class="final-msg" id="final-msg"></p>
+        <div class="final-sign" id="final-sign"></div>
 
-      <div class="final-actions">
-        <button class="btn yellow" id="btn-dl-contract">🧾 Download Signed Party Contract (PNG)</button>
-        <button class="btn" id="btn-replay">🔄 Phir Se Dekh</button>
+        <div class="final-btns">
+          <button class="btn gold" id="btn-contract">🧾 Download Signed Party Contract</button>
+          <button class="btn" id="btn-replay">🔄 Phir Se Dekh</button>
+        </div>
       </div>
     </div>
   </section>
 
   <script>
     // =========================================================================
-    // 👇 SIRF YAHAN APNA NAAM BADAL LENA (BAAKI SAB READY HAI) 👇
+    // 👇 SIRF YAHAN APNA NAAM BADAL LENA 👇
     // =========================================================================
     const CONFIG = {
       friendName: "Prithvi",
       yourName: "Harsh", // <-- Yahan apna asli naam likh de!
-
-      // Sabse last wala sirf ek dil se message:
-      finalMessageHTML: `Happy Birthday, <span>Prithvi</span>.<br/><br/>Saari bakchodi aur roasts apni jagah hain bhai, par dil se bas ek hi baat — <span>hamesha khush rehna, aur jo bhi tu zindagi mein chahta hai, wo sab tujhe zaroor mile.</span> ✨`
+      finalMessageHTML:
+        `Happy Birthday, <em>Prithvi</em>.<br/><br/>Saari bakchodi aur roasts apni jagah hain bhai, par dil se bas ek hi baat — <em>hamesha khush rehna, aur jo bhi tu zindagi mein chahta hai, wo sab tujhe zaroor mile.</em> ✨`
     };
     // =========================================================================
 
-    document.getElementById('final-wish').innerHTML = CONFIG.finalMessageHTML;
-    document.getElementById('final-from').textContent = `— ${CONFIG.yourName.toUpperCase()}`;
+    document.getElementById('final-msg').innerHTML = CONFIG.finalMessageHTML;
+    document.getElementById('final-sign').textContent = `— ${CONFIG.yourName.toUpperCase()}`;
 
     let currentLayer = 1;
-    let savedSigDataURL = null;
+    let maxUnlocked = 1;
+    let savedSignature = null;
 
     // =========================================================
-    // 1. WEB AUDIO SYNTH SFX ENGINE (FUNNY + GLITCH + WARM END)
+    // 1. SAFE AUDIO SYNTH (NEVER CRASHES ON ANY BROWSER)
     // =========================================================
     let actx = null;
     let muted = false;
+    let tuneTimer = null;
 
-    function ensureAudio() {
-      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
+    function unlockAudio() {
+      try {
+        if (!actx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) actx = new AC();
+        }
+        if (actx && actx.state === 'suspended') actx.resume();
+      } catch (e) {}
     }
 
-    function playBuzzer() {
+    function beep(freq, endFreq, dur, type = 'triangle', vol = 0.1) {
       if (muted) return;
-      ensureAudio();
-      const now = actx.currentTime;
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(150, now);
-      o.frequency.linearRampToValueAtTime(95, now + 0.25);
-      g.gain.setValueAtTime(0.14, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      o.connect(g); g.connect(actx.destination);
-      o.start(now); o.stop(now + 0.3);
-    }
-
-    function playDing(freq = 660) {
-      if (muted) return;
-      ensureAudio();
-      const now = actx.currentTime;
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(freq, now);
-      o.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.16);
-      g.gain.setValueAtTime(0.12, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      o.connect(g); g.connect(actx.destination);
-      o.start(now); o.stop(now + 0.24);
-    }
-
-    function playThud() {
-      if (muted || !actx) return;
-      const now = actx.currentTime;
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(140, now);
-      o.frequency.exponentialRampToValueAtTime(42, now + 0.08);
-      g.gain.setValueAtTime(0.08, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      o.connect(g); g.connect(actx.destination);
-      o.start(now); o.stop(now + 0.1);
-    }
-
-    function playPrinterTick() {
-      if (muted || !actx) return;
-      const now = actx.currentTime;
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = 'square';
-      o.frequency.setValueAtTime(920 + Math.random() * 240, now);
-      g.gain.setValueAtTime(0.04, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-      o.connect(g); g.connect(actx.destination);
-      o.start(now); o.stop(now + 0.035);
-    }
-
-    function playGlitchZap() {
-      if (muted) return;
-      ensureAudio();
-      const now = actx.currentTime;
-      for (let i = 0; i < 6; i++) {
+      try {
+        unlockAudio();
+        if (!actx) return;
+        const now = actx.currentTime;
         const o = actx.createOscillator();
         const g = actx.createGain();
-        o.type = 'sawtooth';
-        o.frequency.setValueAtTime(120 + Math.random() * 900, now + i * 0.09);
-        g.gain.setValueAtTime(0.09, now + i * 0.09);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.08);
-        o.connect(g); g.connect(actx.destination);
-        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.09);
-      }
+        o.type = type;
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g);
+        g.connect(actx.destination);
+        o.start(now);
+        o.stop(now + dur + 0.02);
+      } catch (e) {}
     }
 
-    function playWarmClosingChord() {
+    const sfxBuzz = () => beep(165, 85, 0.24, 'sawtooth', 0.11);
+    const sfxDing = (f = 640) => beep(f, f * 1.4, 0.18, 'triangle', 0.1);
+    const sfxTick = () => beep(980, 740, 0.03, 'square', 0.035);
+    const sfxBoom = () => beep(140, 38, 0.16, 'sine', 0.14);
+
+    function playFinalChord() {
       if (muted) return;
-      ensureAudio();
-      const now = actx.currentTime;
-      [261.63, 329.63, 392.00, 493.88, 587.33].forEach((f, idx) => {
-        const o = actx.createOscillator();
-        const g = actx.createGain();
-        o.type = idx === 0 ? 'sine' : 'triangle';
-        o.frequency.setValueAtTime(f, now + idx * 0.08);
-        g.gain.setValueAtTime(0.001, now + idx * 0.08);
-        g.gain.linearRampToValueAtTime(0.065, now + idx * 0.08 + 0.4);
-        g.gain.exponentialRampToValueAtTime(0.0005, now + 4.8);
-        o.connect(g); g.connect(actx.destination);
-        o.start(now + idx * 0.08); o.stop(now + 4.9);
-      });
+      try {
+        unlockAudio();
+        if (!actx) return;
+        const now = actx.currentTime;
+        [261.63, 329.63, 392.00, 493.88, 587.33].forEach((f, i) => {
+          const o = actx.createOscillator();
+          const g = actx.createGain();
+          o.type = i === 0 ? 'sine' : 'triangle';
+          o.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.001, now + i * 0.08);
+          g.gain.linearRampToValueAtTime(0.055, now + i * 0.08 + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + 4.4);
+          o.connect(g); g.connect(actx.destination);
+          o.start(now + i * 0.08); o.stop(now + 4.5);
+        });
+      } catch (e) {}
     }
 
-    let partyMelodyTimer = null;
     const hbd = [
-      [392, .24], [392, .12], [440, .36], [392, .36], [523.25, .36], [493.88, .68],
-      [392, .24], [392, .12], [440, .36], [392, .36], [587.33, .36], [523.25, .68],
-      [392, .24], [392, .12], [783.99, .36], [659.25, .36], [523.25, .36], [493.88, .36], [440, .6],
-      [698.46, .24], [698.46, .12], [659.25, .36], [523.25, .36], [587.33, .36], [523.25, .75]
+      [392, .22], [392, .12], [440, .34], [392, .34], [523.25, .34], [493.88, .64],
+      [392, .22], [392, .12], [440, .34], [392, .34], [587.33, .34], [523.25, .64],
+      [392, .22], [392, .12], [783.99, .34], [659.25, .34], [523.25, .34], [493.88, .34], [440, .56],
+      [698.46, .22], [698.46, .12], [659.25, .34], [523.25, .34], [587.33, .34], [523.25, .72]
     ];
-    function playPartyTune() {
+    function playBirthdayTune() {
       if (muted || currentLayer !== 6) return;
-      ensureAudio();
-      let t = actx.currentTime + 0.05;
-      hbd.forEach(([f, d]) => {
-        const o = actx.createOscillator();
-        const g = actx.createGain();
-        o.type = 'triangle';
-        o.frequency.setValueAtTime(f, t);
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.11, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, t + d);
-        o.connect(g); g.connect(actx.destination);
-        o.start(t); o.stop(t + d + 0.02);
-        t += d + 0.03;
-      });
-      clearTimeout(partyMelodyTimer);
-      partyMelodyTimer = setTimeout(() => { if (currentLayer === 6) playPartyTune(); }, (t - actx.currentTime) * 1000 + 800);
+      try {
+        unlockAudio();
+        if (!actx) return;
+        let t = actx.currentTime + 0.06;
+        hbd.forEach(([f, d]) => {
+          const o = actx.createOscillator();
+          const g = actx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.exponentialRampToValueAtTime(0.095, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + d);
+          o.connect(g); g.connect(actx.destination);
+          o.start(t); o.stop(t + d + 0.03);
+          t += d + 0.03;
+        });
+        clearTimeout(tuneTimer);
+        tuneTimer = setTimeout(() => { if (currentLayer === 6) playBirthdayTune(); }, (t - actx.currentTime) * 1000 + 800);
+      } catch (e) {}
     }
 
-    document.getElementById('btn-mute').addEventListener('click', e => {
+    document.getElementById('btn-sfx').addEventListener('click', e => {
       muted = !muted;
       e.target.textContent = muted ? '🔇 OFF' : '🔊 SFX';
-      if (muted) clearTimeout(partyMelodyTimer);
+      if (muted) clearTimeout(tuneTimer);
     });
 
-    let toastT = null;
-    function showRoast(msg) {
-      const el = document.getElementById('roast-toast');
+    // =========================================================
+    // 2. LIVE AURORA & FLOATING BOKEH BACKGROUND
+    // =========================================================
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgOrbs = [];
+
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      bgOrbs = [
+        { x: bgCanvas.width * 0.2, y: bgCanvas.height * 0.25, r: 260, vx: 0.35, vy: 0.22, col: 'rgba(56, 189, 248, 0.14)' },
+        { x: bgCanvas.width * 0.8, y: bgCanvas.height * 0.72, r: 300, vx: -0.28, vy: -0.24, col: 'rgba(168, 85, 247, 0.14)' },
+        { x: bgCanvas.width * 0.5, y: bgCanvas.height * 0.5,  r: 220, vx: 0.22, vy: -0.3,  col: 'rgba(250, 204, 21, 0.08)' }
+      ];
+    }
+    window.addEventListener('resize', resizeBg);
+    resizeBg();
+
+    (function animBg() {
+      bgCtx.fillStyle = '#05070e';
+      bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (const o of bgOrbs) {
+        o.x += o.vx; o.y += o.vy;
+        if (o.x < 0 || o.x > bgCanvas.width) o.vx *= -1;
+        if (o.y < 0 || o.y > bgCanvas.height) o.vy *= -1;
+        const g = bgCtx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
+        g.addColorStop(0, o.col);
+        g.addColorStop(1, 'rgba(5, 7, 14, 0)');
+        bgCtx.fillStyle = g;
+        bgCtx.beginPath();
+        bgCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+      requestAnimationFrame(animBg);
+    })();
+
+    // Toast & Navigation
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      clearTimeout(toastT);
-      toastT = setTimeout(() => el.classList.remove('show'), 2500);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    function goLayer(n) {
-      currentLayer = n;
-      clearTimeout(partyMelodyTimer);
+    function goLayer(num) {
+      currentLayer = num;
+      if (num > maxUnlocked) maxUnlocked = num;
+      clearTimeout(tuneTimer);
 
-      document.querySelectorAll('.layer').forEach((el, idx) => {
-        el.classList.toggle('active', idx + 1 === n);
-      });
-      document.querySelectorAll('.step-pill').forEach((p, idx) => {
-        p.classList.toggle('done', idx + 1 < n);
-        p.classList.toggle('active', idx + 1 === n);
+      document.querySelectorAll('.layer').forEach((sec, idx) => {
+        sec.classList.toggle('active', idx + 1 === num);
+        if (idx + 1 === num) sec.scrollTop = 0;
       });
 
-      if (n === 2) startPolygraph();
-      if (n === 3) initPhysicsPit();
-      if (n === 4) startReceiptPrinter();
-      if (n === 5) initBrain3D();
-      if (n === 6) initPartyChaos();
-      if (n === 7) playWarmClosingChord();
+      document.querySelectorAll('.step-bar').forEach(bar => {
+        const l = Number(bar.dataset.l);
+        bar.classList.toggle('active', l === num);
+        bar.classList.toggle('done', l <= maxUnlocked && l !== num);
+      });
+
+      // Defer canvas init by 1 frame so display:flex layout sizes are 100% accurate
+      requestAnimationFrame(() => {
+        if (num === 2) startPolygraph();
+        if (num === 3) startPhysicsPit();
+        if (num === 4) startReceipt();
+        if (num === 5) startBrain3D();
+        if (num === 6) startPartyChaos();
+        if (num === 7) playFinalChord();
+      });
     }
 
+    document.querySelectorAll('.step-bar').forEach(bar => {
+      bar.addEventListener('click', () => {
+        const l = Number(bar.dataset.l);
+        if (l <= maxUnlocked) goLayer(l);
+      });
+    });
+
     // =========================================================
-    // 2. LAYER 1: IMPOSSIBLE CAPTCHA TROLL
+    // 3. LAYER 1: IMPOSSIBLE CAPTCHA
     // =========================================================
-    const captchaTiles = [
-      { ico: '💸', txt: 'UPI Server Down Hai' },
-      { ico: '🏃', txt: 'Bas 5 Min Mein Aaya' },
-      { ico: '📅', txt: 'Next Week Pakka' },
-      { ico: '📞', txt: 'Mummy Ka Call Aa Gaya' },
-      { ico: '🏋️', txt: 'Kal Se Gym Pakka' },
-      { ico: '😴', txt: 'Aaj Thak Gaya Yaar' },
-      { ico: '🌧️', txt: 'Bahar Dhoop/Baarish Hai' },
-      { ico: '💳', txt: 'Wallet Ghar Bhool Gaya' },
-      { ico: '🤡', txt: 'Main Toh Sharif Hoon' }
+    const capData = [
+      ['💸', 'UPI Server Down'], ['🏃', '5 Min Mein Aaya'], ['📅', 'Agle Hafte Pakka'],
+      ['📞', 'Mummy Ka Call'],   ['🏋️', 'Kal Se Gym'],     ['💳', 'Wallet Ghar Bhoola'],
+      ['😴', 'Neend Aa Rahi'],   ['🌧️', 'Mausam Kharab'],   ['🤡', 'Main Sharif Hoon']
     ];
-    const capGrid = document.getElementById('captcha-grid');
-    const capMsg = document.getElementById('captcha-msg');
     const capRoasts = [
-      '❌ Galat! Ye toh purana bahana hai bhai!',
-      '❌ Error 404: Is tile mein ₹0 kharch dikh raha hai!',
-      '❌ Machine hans rahi hai tere selection pe 😂',
-      '❌ Sach maan le bhai, party wala box hai hi nahi!'
+      '❌ Galat! Ye toh tera sabse purana bahana hai!',
+      '❌ Error 404: Is box mein ₹0 kharch mila 😂',
+      '❌ Machine hans rahi hai bhai tere pe!',
+      '❌ Sach maan le, party wala box hai hi nahi — SKIP daba!'
     ];
-    let capClicks = 0;
+    let capTries = 0;
+    const capGrid = document.getElementById('cap-grid');
+    const capLog = document.getElementById('cap-log');
 
-    captchaTiles.forEach(item => {
-      const div = document.createElement('div');
-      div.className = 'c-tile';
-      div.innerHTML = `<div class="ico">${item.ico}</div><span>${item.txt}</span>`;
-      div.addEventListener('click', () => {
-        ensureAudio();
-        div.classList.toggle('picked');
-        playBuzzer();
-        capMsg.textContent = capRoasts[capClicks % capRoasts.length];
-        capClicks++;
+    capData.forEach(([em, label]) => {
+      const tile = document.createElement('div');
+      tile.className = 'cap-tile';
+      tile.innerHTML = `<div class="em">${em}</div><span>${label}</span>`;
+      tile.addEventListener('click', () => {
+        unlockAudio();
+        sfxBuzz();
+        tile.classList.remove('bad');
+        void tile.offsetWidth;
+        tile.classList.add('bad');
+        capLog.textContent = capRoasts[capTries % capRoasts.length];
+        capTries++;
       });
-      capGrid.appendChild(div);
+      capGrid.appendChild(tile);
     });
 
-    document.getElementById('btn-cap-verify').addEventListener('click', () => {
-      playBuzzer();
-      capMsg.textContent = '🚨 VERIFICATION FAILED: Prithvi ne kabhi party di hi nahi! Yellow SKIP button daba!';
+    document.getElementById('btn-verify').addEventListener('click', () => {
+      sfxBuzz();
+      capLog.textContent = '🚨 FAILED: Prithvi ka party record 0 mila! Yellow SKIP daba kar aage badh!';
     });
 
-    document.getElementById('btn-cap-skip').addEventListener('click', () => {
-      playDing(620);
-      showRoast('👍 Honest Kanjoos Verified! Entering Lie Detector...');
+    document.getElementById('btn-skip-cap').addEventListener('click', () => {
+      sfxDing(620);
+      showToast('👍 Honest Kanjoos Verified! Entering Lie Detector...');
       goLayer(2);
     });
 
     // =========================================================
-    // 3. LAYER 2: POLYGRAPH LIE DETECTOR + RUNAWAY BUTTON
+    // 4. LAYER 2: POLYGRAPH + RUNAWAY BUTTON
     // =========================================================
     const polyCanvas = document.getElementById('poly-canvas');
     const pCtx = polyCanvas.getContext('2d');
-    const polyVerdict = document.getElementById('poly-verdict');
+    const polyStatus = document.getElementById('poly-status');
     const polyQ = document.getElementById('poly-q');
-    const btnYes = document.getElementById('btn-poly-yes');
-    const btnNo = document.getElementById('btn-poly-no');
-    const dodgeArena = document.getElementById('dodge-arena');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+    const dodgeBox = document.getElementById('dodge-box');
 
-    const polyQuestions = [
+    const questions = [
       {
-        q: 'Q1: Kya tu kal bina kisi bahane ke mast Birthday Party dega?',
-        yesMsg: '🚨 99.9% JHOOTH DETECTED! Machine ka fuse ud gaya bhai!',
-        yesLie: true,
-        noMsg: '✅ 100% SACH! Kam se kam dil ka saaf kanjoos hai 😂',
-        noLie: false
+        q: 'Q1: Kya tu kal bina bahane ke mast Birthday Party dega?',
+        yes: { lie: true,  msg: '🚨 99.9% JHOOTH DETECTED! Machine ka fuse ud gaya!' },
+        no:  { lie: false, msg: '✅ 100% SACH! Dil ka saaf kanjoos hai bhai 😂' }
       },
       {
-        q: 'Q2: Kya tu bachpan se aaj tak ekdum shareef aur seedha ladka raha hai?',
-        yesMsg: '🚨 EXTREME LIE ALERT! Bachpan ke saare kaand server par save hain!',
-        yesLie: true,
-        noMsg: '✅ TRUTH CONFIRMED! Khud hi maan liya legend ne 💀',
-        noLie: false
+        q: 'Q2: Kya tu bachpan se ekdum shareef aur seedha ladka raha hai?',
+        yes: { lie: true,  msg: '🚨 MEGA LIE! Bachpan ke saare kaand yaad hain humein!' },
+        no:  { lie: false, msg: '✅ TRUTH CONFIRMED! Khud hi maan liya legend ne 💀' }
       },
       {
-        q: 'Q3: Kya tera ye bachpan ka dost (main) duniya ka sabse best insaan hai?',
-        dodgeNo: true,
-        yesMsg: '✅ 1000% SACH! Smart choice Prithvi — Unlocking Vault...',
-        yesLie: false
+        q: 'Q3: Kya tera ye bachpan ka dost duniya ka sabse best insaan hai?',
+        dodge: true,
+        yes: { lie: false, msg: '✅ 1000% SACH! Smart choice Prithvi — Unlocking Vault...' }
       }
     ];
 
     let qIdx = 0;
     let polySpike = 0;
-    let polyColor = '#38bdf8';
-    let polyPts = new Array(140).fill(0);
-    let polyRunning = false;
-    let dodgeCount = 0;
+    let polyCol = '#38bdf8';
+    let polyData = new Array(130).fill(0);
+    let polyAnim = false;
+    let dodgeHits = 0;
 
-    function loadPolyQuestion(i) {
+    function showQuestion(i) {
       qIdx = i;
-      const item = polyQuestions[i];
-      polyQ.textContent = item.q;
+      polyQ.textContent = questions[i].q;
       btnNo.style.position = 'static';
       btnNo.style.left = '';
       btnNo.style.top = '';
       btnNo.textContent = i === 2 ? 'NAHI BHAI 😏' : 'NAHI BHAI';
     }
 
-    function dodgeNoButton(e) {
+    function runAwayNo(e) {
       if (qIdx !== 2) return;
       if (e) e.preventDefault();
-      playBuzzer();
-      const box = dodgeArena.getBoundingClientRect();
-      const bw = btnNo.offsetWidth || 105;
+      sfxBuzz();
+      const rect = dodgeBox.getBoundingClientRect();
+      const bw = btnNo.offsetWidth || 108;
       const bh = btnNo.offsetHeight || 40;
-      const nx = Math.random() * Math.max(20, box.width - bw - 16) + 8;
-      const ny = Math.random() * Math.max(10, box.height - bh - 12) + 6;
       btnNo.style.position = 'absolute';
-      btnNo.style.left = nx + 'px';
-      btnNo.style.top = ny + 'px';
-      dodgeCount++;
-      const taunts = ['Pakad ke dikha 😂', 'Not allowed bhai!', 'Nice try Prithvi 💀', 'Bas HAAN daba de!'];
-      showRoast(taunts[dodgeCount % taunts.length]);
+      btnNo.style.left = (8 + Math.random() * Math.max(10, rect.width - bw - 16)) + 'px';
+      btnNo.style.top = (6 + Math.random() * Math.max(8, rect.height - bh - 12)) + 'px';
+      dodgeHits++;
+      const lines = ['Pakad ke dikha 😂', 'Button bhi sach jaanta hai!', 'Nice try Prithvi 💀', 'Chupchaap HAAN daba de!'];
+      showToast(lines[dodgeHits % lines.length]);
     }
 
-    btnNo.addEventListener('pointerenter', dodgeNoButton);
+    btnNo.addEventListener('pointerenter', runAwayNo);
     btnNo.addEventListener('pointerdown', e => {
-      if (qIdx === 2) { dodgeNoButton(e); return; }
-      handlePolyAnswer(false);
+      if (qIdx === 2) { runAwayNo(e); return; }
+      answerPoly(false);
     });
-    btnYes.addEventListener('click', () => handlePolyAnswer(true));
+    btnYes.addEventListener('click', () => answerPoly(true));
 
-    function handlePolyAnswer(isYes) {
-      const item = polyQuestions[qIdx];
-      const isLie = isYes ? item.yesLie : item.noLie;
-      const msg = isYes ? item.yesMsg : item.noMsg;
+    function answerPoly(isYes) {
+      const res = isYes ? questions[qIdx].yes : questions[qIdx].no;
+      polyStatus.textContent = res.msg;
+      polyStatus.classList.remove('lie', 'ok');
+      void polyStatus.offsetWidth;
+      polyStatus.classList.add(res.lie ? 'lie' : 'ok');
 
-      polyVerdict.textContent = msg;
-      polyVerdict.classList.remove('lie', 'truth');
-      void polyVerdict.offsetWidth;
-      polyVerdict.classList.add(isLie ? 'lie' : 'truth');
-
-      if (isLie) {
-        polySpike = 42;
-        polyColor = '#f43f5e';
-        playBuzzer();
+      if (res.lie) {
+        polySpike = 40;
+        polyCol = '#fb7185';
+        sfxBuzz();
       } else {
-        polySpike = 12;
-        polyColor = '#a3e635';
-        playDing(720);
+        polySpike = 10;
+        polyCol = '#4ade80';
+        sfxDing(740);
       }
 
       btnYes.disabled = true;
@@ -1079,170 +1130,720 @@
       setTimeout(() => {
         btnYes.disabled = false;
         btnNo.disabled = false;
-        polyColor = '#38bdf8';
-        if (qIdx < polyQuestions.length - 1) {
-          loadPolyQuestion(qIdx + 1);
-        } else {
-          goLayer(3);
-        }
-      }, 1550);
+        polyCol = '#38bdf8';
+        if (qIdx < questions.length - 1) showQuestion(qIdx + 1);
+        else goLayer(3);
+      }, 1450);
     }
 
     function startPolygraph() {
-      loadPolyQuestion(0);
-      if (polyRunning) return;
-      polyRunning = true;
+      showQuestion(0);
+      if (polyAnim) return;
+      polyAnim = true;
+      let t = 0;
 
-      let tick = 0;
-      function drawPoly() {
-        if (currentLayer !== 2) { polyRunning = false; return; }
-        tick++;
-        const w = polyCanvas.width, h = polyCanvas.height;
-
-        // Generate realistic heartbeat + lie chaos
-        let val = Math.sin(tick * 0.22) * 5;
-        if (tick % 32 === 0) val += 18;
-        if (tick % 32 === 2) val -= 14;
+      function loopPoly() {
+        if (currentLayer !== 2) { polyAnim = false; return; }
+        t++;
+        let v = Math.sin(t * 0.22) * 5;
+        if (t % 30 === 0) v += 18;
+        if (t % 30 === 2) v -= 14;
         if (polySpike > 1) {
-          val += (Math.random() - 0.5) * polySpike * 2.2;
-          polySpike *= 0.94;
+          v += (Math.random() - 0.5) * polySpike * 2.2;
+          polySpike *= 0.93;
         }
-        polyPts.push(val);
-        polyPts.shift();
+        polyData.push(v);
+        polyData.shift();
 
-        pCtx.fillStyle = '#04060c';
+        const w = polyCanvas.width, h = polyCanvas.height;
+        pCtx.fillStyle = '#040711';
         pCtx.fillRect(0, 0, w, h);
 
-        // Grid
-        pCtx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        pCtx.strokeStyle = 'rgba(56,189,248,0.08)';
         pCtx.lineWidth = 1;
         pCtx.beginPath();
         for (let x = 0; x < w; x += 28) { pCtx.moveTo(x, 0); pCtx.lineTo(x, h); }
         for (let y = 0; y < h; y += 24) { pCtx.moveTo(0, y); pCtx.lineTo(w, y); }
         pCtx.stroke();
 
-        // Waveform
-        pCtx.strokeStyle = polyColor;
-        pCtx.shadowColor = polyColor;
-        pCtx.shadowBlur = 12;
+        pCtx.strokeStyle = polyCol;
+        pCtx.shadowColor = polyCol;
+        pCtx.shadowBlur = 10;
         pCtx.lineWidth = 2.4;
         pCtx.beginPath();
-        for (let i = 0; i < polyPts.length; i++) {
-          const x = (i / (polyPts.length - 1)) * w;
-          const y = h / 2 + polyPts[i];
+        for (let i = 0; i < polyData.length; i++) {
+          const x = (i / (polyData.length - 1)) * w;
+          const y = h / 2 + polyData[i];
           if (i === 0) pCtx.moveTo(x, y); else pCtx.lineTo(x, y);
         }
         pCtx.stroke();
         pCtx.shadowBlur = 0;
-
-        requestAnimationFrame(drawPoly);
+        requestAnimationFrame(loopPoly);
       }
-      drawPoly();
+      loopPoly();
     }
 
     // =========================================================
-    // 4. LAYER 3: 2D PHYSICS EXCUSES PIT (DRAG, THROW, QUAKE)
+    // 5. LAYER 3: 2D PHYSICS EXCUSES PIT (SMOOTH & EASY KEY)
     // =========================================================
     const pitCanvas = document.getElementById('pit-canvas');
     const pitCtx = pitCanvas.getContext('2d');
-    let pitW = 500, pitH = 360;
-    let pitBalls = [];
-    let pitRunning = false;
-    let zeroGrav = false;
-    let draggedBall = null;
-    let lastDragX = 0, lastDragY = 0;
-    let keyObj = { x: 250, y: 310, r: 28, pulse: 0 };
+    let pitW = 480, pitH = 320;
+    let balls = [];
+    let pitAnim = false;
+    let zeroG = false;
+    let dragBall = null;
+    let lx = 0, ly = 0;
+    let keyClearTimer = 0; // Keeps key exposed after Earthquake or tossing!
+    const goldKey = { x: 240, y: 265, r: 30, pulse: 0 };
 
-    const excuseLabels = [
-      '5 Min Mein Aaya', 'UPI Down Hai', 'Kal Se Gym', 'Net Slow Tha',
-      'Treat Udhaar', 'Mummy Bula Rahi', 'So Gaya Tha', 'Battery 1%',
-      'Single By Choice', 'Kal Se Padhai', 'Bro Trust Me', 'Traffic Tha',
-      'Main Sharif Hoon', 'Budget Tight Hai'
+    const excuses = [
+      '5 Min Aaya', 'UPI Down', 'Net Slow', 'paise khtm ho gye',
+      'Treat Udhaar', 'Mummy Call', 'So Gaya Tha', 'Battery 1%',
+      'Kal Padhai', 'Bro Trust Me', 'Traffic Tha', 'Budget Tight'
     ];
-    const pillCols = ['#0284c7', '#7c3aed', '#db2777', '#ea580c', '#0d9488', '#4f46e5'];
+    const bCols = ['#0284c7', '#7c3aed', '#db2777', '#ea580c', '#0d9488', '#4f46e5'];
 
-    function initPhysicsPit() {
-      const rect = pitCanvas.parentElement.getBoundingClientRect();
-      pitW = pitCanvas.width = Math.max(300, Math.floor(rect.width));
-      pitH = pitCanvas.height = Math.max(260, Math.floor(rect.height));
+    function startPhysicsPit() {
+      const box = pitCanvas.parentElement.getBoundingClientRect();
+      pitW = pitCanvas.width = Math.max(280, Math.floor(box.width));
+      pitH = pitCanvas.height = Math.max(260, Math.floor(box.height));
 
-      keyObj.x = pitW * 0.5;
-      keyObj.y = pitH - 42;
-      keyObj.r = 28;
+      goldKey.x = pitW * 0.5;
+      goldKey.y = pitH - 46;
+      goldKey.r = 30;
+      keyClearTimer = 0;
 
-      pitBalls = excuseLabels.map((txt, i) => ({
-        x: pitW * 0.25 + Math.random() * pitW * 0.5,
-        y: 30 + (i % 5) * 42 + Math.random() * 20,
+      const rad = Math.max(26, Math.min(34, pitW * 0.068));
+      balls = excuses.map((txt, i) => ({
+        x: pitW * 0.18 + Math.random() * pitW * 0.64,
+        y: 34 + (i % 4) * 38,
         vx: (Math.random() - 0.5) * 4,
-        vy: Math.random() * 2,
-        r: Math.max(28, Math.min(37, pitW * 0.072)),
+        vy: Math.random() * 1.5,
+        r: rad,
         txt,
-        col: pillCols[i % pillCols.length]
+        col: bCols[i % bCols.length]
       }));
 
-      if (pitRunning) return;
-      pitRunning = true;
+      if (pitAnim) return;
+      pitAnim = true;
 
       function stepPit() {
-        if (currentLayer !== 3) { pitRunning = false; return; }
+        if (currentLayer !== 3) { pitAnim = false; return; }
         pitCtx.clearRect(0, 0, pitW, pitH);
+        if (keyClearTimer > 0) keyClearTimer--;
 
-        // Draw Glowing Hidden Golden Key at Bottom
-        keyObj.pulse += 0.08;
-        const glowR = keyObj.r + 10 + Math.sin(keyObj.pulse) * 5;
-        const kg = pitCtx.createRadialGradient(keyObj.x, keyObj.y, 4, keyObj.x, keyObj.y, glowR);
+        // Draw Golden Key
+        goldKey.pulse += 0.09;
+        const gr = goldKey.r + 12 + Math.sin(goldKey.pulse) * 5;
+        const kg = pitCtx.createRadialGradient(goldKey.x, goldKey.y, 4, goldKey.x, goldKey.y, gr);
         kg.addColorStop(0, 'rgba(250, 204, 21, 0.95)');
-        kg.addColorStop(0.5, 'rgba(245, 158, 11, 0.45)');
+        kg.addColorStop(0.55, 'rgba(245, 158, 11, 0.45)');
         kg.addColorStop(1, 'rgba(0, 0, 0, 0)');
         pitCtx.fillStyle = kg;
         pitCtx.beginPath();
-        pitCtx.arc(keyObj.x, keyObj.y, glowR, 0, Math.PI * 2);
+        pitCtx.arc(goldKey.x, goldKey.y, gr, 0, Math.PI * 2);
         pitCtx.fill();
 
         pitCtx.fillStyle = '#fef08a';
-        pitCtx.strokeStyle = '#f59e0b';
+        pitCtx.strokeStyle = '#d97706';
         pitCtx.lineWidth = 3;
         pitCtx.beginPath();
-        pitCtx.arc(keyObj.x, keyObj.y, keyObj.r, 0, Math.PI * 2);
+        pitCtx.arc(goldKey.x, goldKey.y, goldKey.r, 0, Math.PI * 2);
         pitCtx.fill();
         pitCtx.stroke();
 
-        pitCtx.font = 'bold 22px sans-serif';
         pitCtx.textAlign = 'center';
         pitCtx.textBaseline = 'middle';
-        pitCtx.fillText('🔑', keyObj.x, keyObj.y - 3);
+        pitCtx.font = 'bold 22px sans-serif';
+        pitCtx.fillText('🔑', goldKey.x, goldKey.y - 4);
         pitCtx.fillStyle = '#78350f';
         pitCtx.font = '800 8px "JetBrains Mono", monospace';
-        pitCtx.fillText('TAP KEY', keyObj.x, keyObj.y + 15);
+        pitCtx.fillText('TAP KEY', goldKey.x, goldKey.y + 16);
 
-        // Physics Update
-        const grav = zeroGrav ? 0 : 0.42;
-        for (const b of pitBalls) {
-          if (b === draggedBall) continue;
-          b.vy += grav;
-          b.vx *= zeroGrav ? 0.995 : 0.988;
-          b.vy *= zeroGrav ? 0.995 : 0.988;
+        // Physics Step
+        const g = zeroG ? 0 : 0.36;
+        for (const b of balls) {
+          if (b === dragBall) continue;
+          b.vy += g;
+
+          // After Earthquake, gently repel bubbles away from the Key zone so user can easily tap it!
+          if (keyClearTimer > 0) {
+            const dx = b.x - goldKey.x;
+            const dy = b.y - goldKey.y;
+            const d = Math.hypot(dx, dy) || 1;
+            if (d < 115) {
+              b.vx += (dx / d) * 1.4;
+              b.vy += (dy / d) * 1.4 - 0.6;
+            }
+          }
+
+          b.vx *= zeroG ? 0.994 : 0.985;
+          b.vy *= zeroG ? 0.994 : 0.985;
           b.x += b.vx;
           b.y += b.vy;
 
-          // Walls
-          if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.72; }
-          if (b.x + b.r > pitW) { b.x = pitW - b.r; b.vx *= -0.72; }
-          if (b.y - b.r < 0) { b.y = b.r; b.vy *= -0.72; }
-          if (b.y + b.r > pitH) { b.y = pitH - b.r; b.vy *= -0.62; }
+          if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.7; }
+          if (b.x + b.r > pitW) { b.x = pitW - b.r; b.vx *= -0.7; }
+          if (b.y - b.r < 0) { b.y = b.r; b.vy *= -0.7; }
+          if (b.y + b.r > pitH) { b.y = pitH - b.r; b.vy *= -0.55; }
         }
 
-        // Ball-to-Ball 2D Rigid Collisions (2 iterations for stability)
-        for (let iter = 0; iter < 2; iter++) {
-          for (let i = 0; i < pitBalls.length; i++) {
-            for (let j = i + 1; j < pitBalls.length; j++) {
-              const a = pitBalls[i], b = pitBalls[j];
+        // Rigid Collisions
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < balls.length; i++) {
+            for (let j = i + 1; j < balls.length; j++) {
+              const a = balls[i], b = balls[j];
               const dx = b.x - a.x, dy = b.y - a.y;
               const d = Math.hypot(dx, dy) || 0.01;
               const minD = a.r + b.r;
               if (d < minD) {
-                const overlap = (minD - d) * 0.5;
+                const ov = (minD - d) * 0.5;
                 const nx = dx / d, ny = dy / d;
-                if (a !== draggedBall) { a.x -= nx * overlap; a.y -= ny * overlap; }
-                if (b !== draggedBall) { b.x += nx * overlap; b.y += ny * overlap; }
-                const rvx = b.vx - a.vx, rvy = b.vy - a
+                if (a !== dragBall) { a.x -= nx * ov; a.y -= ny * ov; }
+                if (b !== dragBall) { b.x += nx * ov; b.y += ny * ov; }
+                const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+                if (vn < 0) {
+                  const imp = -0.8 * vn;
+                  if (a !== dragBall) { a.vx -= imp * nx * 0.5; a.vy -= imp * ny * 0.5; }
+                  if (b !== dragBall) { b.vx += imp * nx * 0.5; b.vy += imp * ny * 0.5; }
+                }
+              }
+            }
+          }
+        }
+
+        // Draw Excuse Bubbles
+        for (const b of balls) {
+          pitCtx.fillStyle = b.col;
+          pitCtx.beginPath();
+          pitCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          pitCtx.fill();
+          pitCtx.strokeStyle = 'rgba(255,255,255,0.28)';
+          pitCtx.lineWidth = 1.5;
+          pitCtx.stroke();
+
+          pitCtx.fillStyle = '#fff';
+          pitCtx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
+          pitCtx.textAlign = 'center';
+          pitCtx.textBaseline = 'middle';
+          const parts = b.txt.split(' ');
+          if (parts.length >= 2) {
+            const m = Math.ceil(parts.length / 2);
+            pitCtx.fillText(parts.slice(0, m).join(' '), b.x, b.y - 5);
+            pitCtx.fillText(parts.slice(m).join(' '), b.x, b.y + 7);
+          } else {
+            pitCtx.fillText(b.txt, b.x, b.y);
+          }
+        }
+
+        requestAnimationFrame(stepPit);
+      }
+      stepPit();
+    }
+
+    function getPitPos(e) {
+      const r = pitCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (pitW / r.width),
+        y: (e.clientY - r.top) * (pitH / r.height)
+      };
+    }
+
+    pitCanvas.addEventListener('pointerdown', e => {
+      unlockAudio();
+      const pt = getPitPos(e);
+
+      // Check if user tapped the Golden Key directly (prioritized if exposed!)
+      const keyHit = Math.hypot(goldKey.x - pt.x, goldKey.y - pt.y) <= goldKey.r + 14;
+      let coveringBall = null;
+      for (let i = balls.length - 1; i >= 0; i--) {
+        if (Math.hypot(balls[i].x - pt.x, balls[i].y - pt.y) <= balls[i].r) {
+          coveringBall = balls[i];
+          break;
+        }
+      }
+
+      if (keyHit && (!coveringBall || keyClearTimer > 0)) {
+        triggerGlitchToReceipt();
+        return;
+      }
+
+      if (coveringBall) {
+        dragBall = coveringBall;
+        lx = pt.x; ly = pt.y;
+        try { pitCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        sfxBoom();
+      }
+    });
+
+    pitCanvas.addEventListener('pointermove', e => {
+      if (!dragBall) return;
+      const pt = getPitPos(e);
+      dragBall.vx = (pt.x - lx) * 0.9;
+      dragBall.vy = (pt.y - ly) * 0.9;
+      dragBall.x = pt.x;
+      dragBall.y = pt.y;
+      lx = pt.x; ly = pt.y;
+    });
+
+    window.addEventListener('pointerup', () => { dragBall = null; });
+
+    document.getElementById('btn-quake').addEventListener('click', () => {
+      unlockAudio();
+      sfxBuzz();
+      keyClearTimer = 150; // Keeps key clear for ~2.5s!
+      showToast('🌋 PRITHVI QUAKE! Ab jaldi neeche chamakti GOLD KEY par tap kar!');
+      for (const b of balls) {
+        const dir = b.x >= goldKey.x ? 1 : -1;
+        b.vx = dir * (7 + Math.random() * 9);
+        b.vy = -(11 + Math.random() * 9);
+      }
+    });
+
+    document.getElementById('btn-grav').addEventListener('click', e => {
+      zeroG = !zeroG;
+      e.target.textContent = zeroG ? '🪐 ZERO GRAVITY: ON' : '🪐 ZERO GRAVITY: OFF';
+      if (zeroG) {
+        keyClearTimer = 120;
+        for (const b of balls) b.vy -= 5 + Math.random() * 5;
+      }
+    });
+
+    function triggerGlitchToReceipt() {
+      for (let i = 0; i < 4; i++) setTimeout(() => beep(200 + i * 240, 120, 0.08, 'sawtooth', 0.08), i * 90);
+      const gs = document.getElementById('glitch-screen');
+      gs.classList.add('show');
+      setTimeout(() => {
+        gs.classList.remove('show');
+        goLayer(4);
+      }, 1500);
+    }
+
+    // =========================================================
+    // 6. LAYER 4: THERMAL RECEIPT + EASY SIGNATURE PAD
+    // =========================================================
+    const billLines = [
+      ['1x Bachpan Ka Dimaag Khana', '₹2,500'],
+      ['99x Bekaar Jokes Pe Hasna', '₹4,999'],
+      ['14x "5 Min Mein Aaya" Wait Tax', '₹1,400'],
+      ['∞  Free Bakchodi & Advice', '₹9,999'],
+      ['1x Website Mehnat Fee', '₹5,000'],
+      ['— Childhood Bhai Discount', '-₹23,898']
+    ];
+    let receiptDone = false;
+
+    function startReceipt() {
+      if (receiptDone) return;
+      receiptDone = true;
+      const box = document.getElementById('rc-items');
+      box.innerHTML = '';
+      billLines.forEach(([l, p], idx) => {
+        const r = document.createElement('div');
+        r.className = 'rc-row';
+        r.innerHTML = `<span>${l}</span><b>${p}</b>`;
+        box.appendChild(r);
+        setTimeout(() => { r.classList.add('show'); sfxTick(); }, 180 + idx * 210);
+      });
+    }
+
+    const sigCanvas = document.getElementById('sig-canvas');
+    const sigCtx = sigCanvas.getContext('2d');
+    const lockBtn = document.getElementById('btn-lock-bill');
+    let isSigning = false;
+    let sigPoints = 0;
+
+    function sigCoords(e) {
+      const r = sigCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (sigCanvas.width / r.width),
+        y: (e.clientY - r.top) * (sigCanvas.height / r.height)
+      };
+    }
+
+    function unlockSignBtn() {
+      lockBtn.disabled = false;
+      lockBtn.textContent = 'CONTRACT LOCK KAR & AAGE BADH ✓ →';
+    }
+
+    sigCanvas.addEventListener('pointerdown', e => {
+      unlockAudio();
+      isSigning = true;
+      try { sigCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      const p = sigCoords(e);
+      sigCtx.strokeStyle = '#1e3a8a';
+      sigCtx.lineWidth = 2.8;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+      sigCtx.beginPath();
+      sigCtx.moveTo(p.x, p.y);
+      sigCtx.lineTo(p.x + 0.5, p.y + 0.5);
+      sigCtx.stroke();
+      sigPoints++;
+      if (sigPoints >= 2) unlockSignBtn();
+    });
+
+    sigCanvas.addEventListener('pointermove', e => {
+      if (!isSigning) return;
+      const p = sigCoords(e);
+      sigCtx.lineTo(p.x, p.y);
+      sigCtx.stroke();
+      sigPoints++;
+      if (sigPoints >= 2) unlockSignBtn();
+    });
+
+    window.addEventListener('pointerup', () => { isSigning = false; });
+
+    document.getElementById('btn-clr-sig').addEventListener('click', () => {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      sigPoints = 0;
+      lockBtn.disabled = true;
+      lockBtn.textContent = 'PEHLE UPAR SIGN KAR BHAI ✍️';
+    });
+
+    lockBtn.addEventListener('click', () => {
+      savedSignature = sigCanvas.toDataURL('image/png');
+      sfxDing(780);
+      showToast('📜 Legal Proof Saved! Ab party se nahi bhaag sakta 😂');
+      goLayer(5);
+    });
+
+    // =========================================================
+    // 7. LAYER 5: 360° 3D BRAIN X-RAY SCANNER
+    // =========================================================
+    const brainCanvas = document.getElementById('brain-canvas');
+    const bCtx = brainCanvas.getContext('2d');
+    let brainAnim = false;
+    let bRotY = 0, bRotX = 0.25;
+    let bDrag = false, blx = 0, bly = 0;
+    let laserY = 0, isScanning = false;
+
+    const bNodes = [];
+    for (let i = 0; i < 140; i++) {
+      const u = Math.random() * Math.PI * 2;
+      const v = Math.acos(2 * Math.random() - 1);
+      const hemi = i % 2 === 0 ? 0.24 : -0.24;
+      bNodes.push({
+        x: Math.sin(v) * Math.cos(u) * 0.72 + hemi,
+        y: Math.cos(v) * 0.78,
+        z: Math.sin(v) * Math.sin(u) * 1.02
+      });
+    }
+
+    const xrayStats = [
+      { label: 'Elite Bakchodi & Memes', pct: 44, col: '#facc15' },
+      { label: 'Raat 2 Baje Ki Overthinking', pct: 26, col: '#a855f7' },
+      { label: '"Kal Se Pakka Sudhar Jaunga"', pct: 18, col: '#38bdf8' },
+      { label: 'Khana, Neend & Reels', pct: 11, col: '#fb7185' },
+      { label: 'Kaam Ki Serious Baatein', pct: 1,  col: '#4ade80' }
+    ];
+
+    document.getElementById('xray-list').innerHTML = xrayStats.map((s, i) => `
+      <div class="xr-row">
+        <div class="xr-head"><span>${s.label}</span><b id="xv-${i}" style="color:${s.col}">??%</b></div>
+        <div class="xr-track"><div class="xr-fill" id="xf-${i}" style="background:${s.col}"></div></div>
+      </div>`).join('');
+
+    function startBrain3D() {
+      const r = brainCanvas.parentElement.getBoundingClientRect();
+      brainCanvas.width = Math.max(280, Math.floor(r.width));
+      brainCanvas.height = Math.max(180, Math.floor(r.height));
+      if (brainAnim) return;
+      brainAnim = true;
+
+      function drawBrain() {
+        if (currentLayer !== 5) { brainAnim = false; return; }
+        const w = brainCanvas.width, h = brainCanvas.height;
+        bCtx.clearRect(0, 0, w, h);
+
+        if (!bDrag) bRotY += 0.013;
+        const R = Math.min(w, h) * 0.37;
+        const cx = w / 2, cy = h / 2;
+        const cY = Math.cos(bRotY), sY = Math.sin(bRotY);
+        const cX = Math.cos(bRotX), sX = Math.sin(bRotX);
+
+        const pts = bNodes.map(n => {
+          const x1 = n.x * cY - n.z * sY;
+          const z1 = n.x * sY + n.z * cY;
+          const y2 = n.y * cX - z1 * sX;
+          const z2 = n.y * sX + z1 * cX;
+          return { sx: cx + x1 * R, sy: cy + y2 * R, z: z2 };
+        });
+
+        bCtx.lineWidth = 0.85;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            if (Math.hypot(pts[i].sx - pts[j].sx, pts[i].sy - pts[j].sy) < 34) {
+              const hot = isScanning && Math.abs(pts[i].sy - laserY) < 24;
+              bCtx.strokeStyle = hot ? 'rgba(250, 204, 21, 0.72)' : 'rgba(56, 189, 248, 0.22)';
+              bCtx.beginPath();
+              bCtx.moveTo(pts[i].sx, pts[i].sy);
+              bCtx.lineTo(pts[j].sx, pts[j].sy);
+              bCtx.stroke();
+            }
+          }
+        }
+
+        for (const p of pts) {
+          const hot = isScanning && Math.abs(p.sy - laserY) < 22;
+          bCtx.fillStyle = hot ? '#facc15' : (p.z > 0 ? '#7dd3fc' : 'rgba(168,85,247,0.55)');
+          bCtx.beginPath();
+          bCtx.arc(p.sx, p.sy, hot ? 3.2 : 2.1, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+
+        if (isScanning) {
+          laserY += 2.8;
+          const lg = bCtx.createLinearGradient(0, laserY - 16, 0, laserY + 16);
+          lg.addColorStop(0, 'rgba(74, 222, 128, 0)');
+          lg.addColorStop(0.5, 'rgba(74, 222, 128, 0.82)');
+          lg.addColorStop(1, 'rgba(74, 222, 128, 0)');
+          bCtx.fillStyle = lg;
+          bCtx.fillRect(0, laserY - 16, w, 32);
+
+          if (laserY > h + 20) {
+            isScanning = false;
+            sfxDing(860);
+            showToast('🔬 Result: Sirf 1% kaam ki baat mili — Legend Confirmed 😂');
+            document.getElementById('btn-to-6').style.display = 'inline-flex';
+          }
+        }
+        requestAnimationFrame(drawBrain);
+      }
+      drawBrain();
+    }
+
+    brainCanvas.addEventListener('pointerdown', e => { bDrag = true; blx = e.clientX; bly = e.clientY; });
+    window.addEventListener('pointermove', e => {
+      if (!bDrag) return;
+      bRotY += (e.clientX - blx) * 0.01;
+      bRotX = Math.max(-1, Math.min(1, bRotX + (e.clientY - bly) * 0.01));
+      blx = e.clientX; bly = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { bDrag = false; });
+
+    document.getElementById('btn-scan').addEventListener('click', e => {
+      unlockAudio();
+      sfxDing(520);
+      laserY = 0;
+      isScanning = true;
+      e.target.textContent = '🔄 RE-SCAN';
+      xrayStats.forEach((s, i) => {
+        setTimeout(() => {
+          document.getElementById(`xv-${i}`).textContent = s.pct + '%';
+          document.getElementById(`xf-${i}`).style.width = Math.max(4, s.pct) + '%';
+          sfxTick();
+        }, 250 + i * 260);
+      });
+    });
+
+    document.getElementById('btn-to-6').addEventListener('click', () => {
+      sfxDing(740);
+      goLayer(6);
+    });
+
+    // =========================================================
+    // 8. LAYER 6: STARDUST MORPH + ROAST FIREWORKS
+    // =========================================================
+    const partyCanvas = document.getElementById('party-canvas');
+    const ptCtx = partyCanvas.getContext('2d');
+    let partyAnim = false;
+    let dustPts = [], sparks = [], popTexts = [];
+    const palette = ['#facc15', '#38bdf8', '#fb7185', '#4ade80', '#c084fc', '#fb923c', '#ffffff'];
+    const rTexts = ['PARTY DE BHAI! 🍕', 'HAPPY BDAY LEGEND! 👑', 'UMRA BADH GAYI UNCLE 😂', 'KANJOOS LEVEL 999 💸', 'DAY-1 HOMIE! 🔥'];
+
+    function boomAt(x, y, showTxt = false) {
+      const c = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 55; i++) {
+        const a = (Math.PI * 2 * i) / 55 + (Math.random() - 0.5) * 0.22;
+        const s = Math.random() * 6.5 + 1.6;
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, col: Math.random() > 0.3 ? c : '#fff', sz: Math.random() * 3.2 + 1.4, life: 1 });
+      }
+      if (showTxt) {
+        popTexts.push({ x, y, txt: rTexts[Math.floor(Math.random() * rTexts.length)], life: 1 });
+      }
+      sfxBoom();
+    }
+
+    function buildStardustText() {
+      const w = partyCanvas.width, h = partyCanvas.height;
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const g = off.getContext('2d');
+      g.fillStyle = '#fff';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const f1 = Math.min(w * 0.085, 56);
+      const f2 = Math.min(w * 0.16, 112);
+      g.font = `800 ${f1}px "Plus Jakarta Sans", sans-serif`;
+      g.fillText('HAPPY BIRTHDAY', w / 2, h * 0.34);
+      g.font = `800 ${f2}px "Plus Jakarta Sans", sans-serif`;
+      g.fillText(CONFIG.friendName.toUpperCase() + '!', w / 2, h * 0.49);
+
+      const d = g.getImageData(0, 0, w, h).data;
+      const step = w < 600 ? 5 : 6;
+      const raw = [];
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          if (d[(y * w + x) * 4 + 3] > 140) raw.push({ x, y });
+        }
+      }
+      const stride = Math.max(1, Math.ceil(raw.length / 560));
+      dustPts = [];
+      for (let i = 0; i < raw.length; i += stride) {
+        dustPts.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: 0, vy: 0, tx: raw[i].x, ty: raw[i].y,
+          col: palette[i % 5], sz: 2.3
+        });
+      }
+    }
+
+    function startPartyChaos() {
+      const r = partyCanvas.parentElement.getBoundingClientRect();
+      partyCanvas.width = Math.max(300, Math.floor(r.width));
+      partyCanvas.height = Math.max(400, Math.floor(r.height));
+      buildStardustText();
+      playBirthdayTune();
+
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          boomAt(partyCanvas.width * (0.2 + Math.random() * 0.6), partyCanvas.height * (0.18 + Math.random() * 0.35), i % 2 === 0);
+        }, i * 320);
+      }
+
+      if (partyAnim) return;
+      partyAnim = true;
+
+      function loopParty() {
+        if (currentLayer !== 6) { partyAnim = false; return; }
+        ptCtx.fillStyle = 'rgba(5, 7, 14, 0.26)';
+        ptCtx.fillRect(0, 0, partyCanvas.width, partyCanvas.height);
+
+        for (const p of dustPts) {
+          p.vx += (p.tx - p.x) * 0.065;
+          p.vy += (p.ty - p.y) * 0.065;
+          p.vx *= 0.82; p.vy *= 0.82;
+          p.x += p.vx; p.y += p.vy;
+          ptCtx.fillStyle = p.col;
+          ptCtx.beginPath();
+          ptCtx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+          ptCtx.fill();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.life -= 0.018;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ptCtx.globalAlpha = s.life;
+          ptCtx.fillStyle = s.col;
+          ptCtx.beginPath();
+          ptCtx.arc(s.x, s.y, s.sz, 0, Math.PI * 2);
+          ptCtx.fill();
+        }
+        ptCtx.globalAlpha = 1;
+
+        for (let i = popTexts.length - 1; i >= 0; i--) {
+          const t = popTexts[i];
+          t.y -= 1.25; t.life -= 0.015;
+          if (t.life <= 0) { popTexts.splice(i, 1); continue; }
+          ptCtx.globalAlpha = t.life;
+          ptCtx.font = '800 17px "JetBrains Mono", monospace';
+          ptCtx.textAlign = 'center';
+          ptCtx.fillStyle = '#fef08a';
+          ptCtx.fillText(t.txt, t.x, t.y);
+        }
+        ptCtx.globalAlpha = 1;
+        requestAnimationFrame(loopParty);
+      }
+      loopParty();
+    }
+
+    partyCanvas.addEventListener('pointerdown', e => {
+      const r = partyCanvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      boomAt(x, y, true);
+      for (const p of dustPts) {
+        const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy);
+        if (d < 120 && d > 1) { p.vx += (dx / d) * 14; p.vy += (dy / d) * 14; }
+      }
+    });
+
+    document.getElementById('btn-rocket').addEventListener('click', () => {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => boomAt(partyCanvas.width * (0.2 + Math.random() * 0.6), partyCanvas.height * (0.16 + Math.random() * 0.38), true), i * 180);
+      }
+    });
+
+    document.getElementById('btn-to-7').addEventListener('click', () => goLayer(7));
+
+    // =========================================================
+    // 9. LAYER 7: DOWNLOAD SIGNED PARTY CONTRACT PNG
+    // =========================================================
+    document.getElementById('btn-contract').addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 960; c.height = 1200;
+      const g = c.getContext('2d');
+
+      g.fillStyle = '#f9f6ee';
+      g.fillRect(0, 0, 960, 1200);
+      g.strokeStyle = '#0f172a'; g.lineWidth = 8; g.strokeRect(36, 36, 888, 1128);
+      g.strokeStyle = '#ca8a04'; g.lineWidth = 3; g.strokeRect(52, 52, 856, 1096);
+
+      g.textAlign = 'center';
+      g.fillStyle = '#0f172a';
+      g.font = '800 40px monospace';
+      g.fillText('OFFICIAL BIRTHDAY PARTY CONTRACT', 480, 145);
+
+      g.fillStyle = '#be123c';
+      g.font = '700 23px monospace';
+      g.fillText('BROTHERHOOD ACT • 03 DECEMBER EDITION', 480, 195);
+
+      g.fillStyle = '#1e293b';
+      g.font = '700 28px sans-serif';
+      g.fillText(`SUBJECT: ${CONFIG.friendName.toUpperCase()} (BACHPAN KA LEGEND)`, 480, 290);
+
+      g.textAlign = 'left';
+      g.font = '600 24px monospace';
+      [
+        '1. Captcha Audit       : Kanjoos Confirmed ✓',
+        '2. Polygraph Verdict   : Best Friend Accepted ✓',
+        '3. 3D Brain X-Ray      : 44% Elite Bakchodi ✓',
+        '4. Balance Payable     : 1 Full Mast Party 🍕🎂',
+        '5. Bahana Allowed      : ZERO (0%) ❌'
+      ].forEach((line, idx) => g.fillText(line, 110, 390 + idx * 62));
+
+      g.textAlign = 'center';
+      g.fillStyle = '#0f172a';
+      g.font = 'italic 700 32px Georgia, serif';
+      g.fillText('"Hamesha khush rehna, aur jo bhi zindagi mein', 480, 775);
+      g.fillText('chahte ho wo sab tumhe zaroor mile."', 480, 822);
+
+      g.fillStyle = '#475569';
+      g.font = '700 20px monospace';
+      g.fillText("PRITHVI'S VERIFIED SIGNATURE:", 480, 912);
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 2; g.strokeRect(260, 932, 440, 125);
+
+      const finish = () => {
+        g.fillStyle = '#b45309';
+        g.font = '700 22px monospace';
+        g.fillText(`ISSUED BY: ${CONFIG.yourName.toUpperCase()}`, 480, 1115);
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = `Prithvi_Signed_Party_Contract.png`;
+        a.click();
+      };
+
+      if (savedSignature) {
+        const img = new Image();
+        img.onload = () => { g.drawImage(img, 280, 942, 400, 105); finish(); };
+        img.src = savedSignature;
+      } else {
+        finish();
+      }
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => location.reload());
+  </script>
+</body>
+</html>
